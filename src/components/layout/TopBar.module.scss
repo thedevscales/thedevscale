@@ -1,0 +1,64 @@
+@use '../../styles/abstracts' as *;
+
+.top-bar {
+  font-size: var(--text-sm);
+  color: var(--color-text-inverse);
+  background-color: var(--color-navy);
+}
+
+.top-bar__inner {
+  @include container;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.25rem;
+  padding-block: var(--space-1);
+}
+
+.top-bar__email {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  padding-block: var(--space-1);
+  border-radius: var(--radius-sm);
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-text-inverse);
+    outline-offset: 2px;
+  }
+}
+
+.top-bar__socials {
+  display: none;
+
+  @include respond-up('md') {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+  }
+}
+
+.top-bar__social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-1);
+  border-radius: var(--radius-sm);
+  opacity: 0.9;
+  transition: opacity 0.15s ease;
+
+  &:hover {
+    opacity: 1;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-text-inverse);
+    outline-offset: 2px;
+  }
+}

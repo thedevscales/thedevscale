@@ -1,0 +1,136 @@
+@use '../../styles/abstracts' as *;
+
+.work {
+  padding-block: var(--space-16);
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+
+  @include respond-up('lg') {
+    padding-block: var(--space-20);
+  }
+}
+
+.work__inner {
+  @include container;
+}
+
+.work__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--space-10);
+
+  @include respond-up('sm') {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+.work__header-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.work__eyebrow {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-teal);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.work__heading {
+  color: var(--color-navy);
+}
+
+.work__view-all {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-teal);
+  border-radius: var(--radius-sm);
+
+  @include focus-ring;
+
+  &:hover {
+    color: var(--color-teal-hover);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.work__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+
+  @include respond-up('md') {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-up('lg') {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.work__card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.work__media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: var(--color-surface-alt);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.work__media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.work__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-6);
+}
+
+.work__kind {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-teal);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.work__title {
+  font-size: var(--text-lg);
+  color: var(--color-navy);
+}
+
+.work__link {
+  border-radius: var(--radius-sm);
+
+  @include focus-ring;
+
+  &:hover {
+    color: var(--color-teal);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.work__summary {
+  font-size: var(--text-md);
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
+}

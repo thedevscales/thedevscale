@@ -1,0 +1,66 @@
+@use 'sass:map';
+@use 'tokens';
+
+@function color($key) {
+  @if not map.has-key(tokens.$colors, $key) {
+    @error "Unknown color token `#{$key}`.";
+  }
+
+  @return map.get(tokens.$colors, $key);
+}
+
+@function space($key) {
+  @if not map.has-key(tokens.$spacing, $key) {
+    @error "Unknown spacing token `#{$key}`.";
+  }
+
+  @return map.get(tokens.$spacing, $key);
+}
+
+@function font-size($key) {
+  @if not map.has-key(tokens.$font-sizes, $key) {
+    @error "Unknown font-size token `#{$key}`.";
+  }
+
+  @return map.get(tokens.$font-sizes, $key);
+}
+
+@function line-height($key) {
+  @if not map.has-key(tokens.$line-heights, $key) {
+    @error "Unknown line-height token `#{$key}`.";
+  }
+
+  @return map.get(tokens.$line-heights, $key);
+}
+
+@function font-weight($key) {
+  @if not map.has-key(tokens.$font-weights, $key) {
+    @error "Unknown font-weight token `#{$key}`.";
+  }
+
+  @return map.get(tokens.$font-weights, $key);
+}
+
+@function radius($key) {
+  @if not map.has-key(tokens.$radii, $key) {
+    @error "Unknown radius token `#{$key}`.";
+  }
+
+  @return map.get(tokens.$radii, $key);
+}
+
+@function shadow($key) {
+  @if not map.has-key(tokens.$shadows, $key) {
+    @error "Unknown shadow token `#{$key}`.";
+  }
+
+  @return map.get(tokens.$shadows, $key);
+}
+
+@function breakpoint($key) {
+  @if not map.has-key(tokens.$breakpoints, $key) {
+    @error "Unknown breakpoint token `#{$key}`.";
+  }
+
+  @return map.get(tokens.$breakpoints, $key);
+}

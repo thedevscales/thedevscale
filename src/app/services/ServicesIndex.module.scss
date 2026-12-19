@@ -1,0 +1,124 @@
+@use '../../styles/abstracts' as *;
+
+.services-page__hero {
+  padding-block: var(--space-16);
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.services-page__inner {
+  @include container;
+}
+
+.services-page__eyebrow {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-teal);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.services-page__title {
+  max-width: 24ch;
+  margin-bottom: var(--space-4);
+}
+
+.services-page__intro {
+  font-size: var(--text-lg);
+  color: var(--color-text-secondary);
+}
+
+.services-page__section {
+  padding-block: var(--space-16);
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.services-page__section--alt {
+  background-color: var(--color-bg);
+}
+
+.services-page__section-title {
+  margin-bottom: var(--space-8);
+}
+
+.services-page__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+
+  @include respond-up('md') {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.services-page__grid-compact {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+
+  @include respond-up('sm') {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-up('lg') {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.services-page__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.services-page__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--color-teal);
+  background-color: var(--color-teal-tint);
+  border-radius: var(--radius-sm);
+}
+
+.services-page__card-title {
+  font-size: var(--text-lg);
+  color: var(--color-navy);
+}
+
+.services-page__card-summary {
+  flex: 1;
+  font-size: var(--text-md);
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
+}
+
+.services-page__card-for {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.services-page__card-link {
+  align-self: flex-start;
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-sm);
+
+  @include focus-ring;
+
+  &:hover,
+  &:active {
+    color: var(--color-teal);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}

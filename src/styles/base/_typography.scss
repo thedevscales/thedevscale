@@ -1,0 +1,57 @@
+@use '../abstracts/mixins' as mx;
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  color: var(--color-text);
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: var(--text-3xl);
+
+  @include mx.respond-up('md') {
+    font-size: var(--text-4xl);
+  }
+
+  @include mx.respond-up('lg') {
+    font-size: var(--text-5xl);
+  }
+}
+
+h2 {
+  font-size: var(--text-2xl);
+
+  @include mx.respond-up('md') {
+    font-size: var(--text-3xl);
+  }
+}
+
+h3 {
+  font-size: var(--text-xl);
+
+  @include mx.respond-up('md') {
+    font-size: var(--text-2xl);
+  }
+}
+
+h4 {
+  font-size: var(--text-lg);
+}
+
+p {
+  max-width: 65ch;
+  color: var(--color-text-secondary);
+}
+
+small {
+  font-size: var(--text-sm);
+}
+
+strong {
+  font-weight: var(--weight-semibold);
+  color: var(--color-navy);
+}

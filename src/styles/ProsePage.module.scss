@@ -1,0 +1,80 @@
+@use './abstracts' as *;
+
+.prose-page {
+  padding-block: var(--space-16);
+  background-color: var(--color-bg);
+
+  @include respond-up('lg') {
+    padding-block: var(--space-20);
+  }
+}
+
+.prose-page__inner {
+  @include container;
+}
+
+.prose-page__eyebrow {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-teal);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.prose-page__title {
+  margin-bottom: var(--space-6);
+}
+
+.prose-page__stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  max-width: 46rem;
+}
+
+.prose-page__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
+.prose-page__heading {
+  font-size: var(--text-xl);
+  color: var(--color-navy);
+}
+
+.prose-page__link {
+  color: var(--color-teal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  border-radius: var(--radius-sm);
+
+  @include focus-ring;
+
+  &:hover {
+    color: var(--color-teal-hover);
+  }
+}
+
+.prose-page__cta {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  justify-content: center;
+  padding: var(--space-3) var(--space-6);
+  margin-top: var(--space-2);
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-inverse);
+  background-color: var(--color-teal);
+  border-radius: var(--radius-sm);
+
+  @include focus-ring;
+
+  &:hover {
+    background-color: var(--color-teal-hover);
+  }
+}
