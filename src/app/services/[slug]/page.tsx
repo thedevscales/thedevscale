@@ -2,7 +2,10 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { CtaBand } from '@/components/home/CtaBand';
 import { ServiceIcon } from '@/components/icons/ServiceIcon';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { ArrowIcon } from '@/components/ui/ArrowIcon';
 import { siteConfig } from '@/config/site';
 import { getPublishedProjects } from '@/content/projects';
 import { getServiceBySlug, services } from '@/content/services';
@@ -25,18 +28,19 @@ export async function generateMetadata({ params }: ServiceDetailPageProps): Prom
   }
 
   const url = `${siteConfig.url}/services/${service.slug}`;
+  const title = `${service.title} Services`;
 
   return {
-    title: service.title,
-    description: service.summary,
+    title,
+    description: `${service.summary} ${service.whoItsFor}`.slice(0, 300),
     alternates: { canonical: url },
     openGraph: {
       type: 'website',
       url,
-      title: `${service.title} | ${siteConfig.name}`,
+      title: `${title} | ${siteConfig.name}`,
       description: service.summary,
-      images: [{ url: siteConfig.logos.worded, width: 1661, height: 232, alt: siteConfig.name }],
     },
+    twitter: { title: `${title} | ${siteConfig.name}`, description: service.summary },
   };
 }
 
@@ -52,20 +56,57 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
     project.services.includes(service.slug),
   );
 
+  const otherServices = services.filter((item) => item.slug !== service.slug);
+  const pageUrl = `${siteConfig.url}/services/${service.slug}`;
+
   const serviceJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Service',
-    name: service.title,
-    description: service.summary,
-    serviceType: service.title,
-    url: `${siteConfig.url}/services/${service.slug}`,
-    areaServed: 'Worldwide',
-    provider: {
-      '@type': 'Organization',
-      name: siteConfig.name,
-      url: siteConfig.url,
-      email: siteConfig.email,
-    },
+    '@graph': [
+      {
+        '@type': 'Service',
+        '@id': `${pageUrl}#service`,
+        name: service.title,
+        description: service.summary,
+        serviceType: service.title,
+        url: pageUrl,
+        areaServed: 'Worldwide',
+        audience: { '@type': 'BusinessAudience', name: service.whoItsFor },
+        provider: { '@id': `${siteConfig.url}/#organization` },
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: `${service.title} deliverables`,
+          itemListElement: service.deliverables.map((item) => ({
+            '@type': 'Offer',
+            itemOffered: { '@type': 'Service', name: item },
+          })),
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: siteConfig.url },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Services',
+            item: `${siteConfig.url}/services`,
+          },
+          { '@type': 'ListItem', position: 3, name: service.title, item: pageUrl },
+        ],
+      },
+      ...(service.faqs.length > 0
+        ? [
+            {
+              '@type': 'FAQPage',
+              mainEntity: service.faqs.map((faq) => ({
+                '@type': 'Question',
+                name: faq.question,
+                acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+              })),
+            },
+          ]
+        : []),
+    ],
   };
 
   return (
@@ -74,19 +115,44 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
       <section className={styles['service-detail__hero']}>
         <div className={styles['service-detail__inner']}>
           <nav aria-label="Breadcrumb" className={styles['service-detail__breadcrumb']}>
-            <Link href="/services" className={styles['service-detail__back']}>
-              &larr; All Services
-            </Link>
+            <ol>
+              <li>
+                <Link href="/">Home</Link>
+              </li>
+              <li>
+                <Link href="/services">Services</Link>
+              </li>
+              <li aria-current="page">{service.title}</li>
+            </ol>
           </nav>
 
-          <div className={styles['service-detail__icon']}>
-            <ServiceIcon name={service.icon} size={24} />
+          <div className={styles['service-detail__hero-grid']}>
+            <div>
+              <div className={styles['service-detail__icon']}>
+                <ServiceIcon name={service.icon} size={24} />
+              </div>
+              <h1 className={styles['service-detail__title']}>{service.title} services</h1>
+              <p className={styles['service-detail__summary']}>{service.summary}</p>
+              <div className={styles['service-detail__actions']}>
+                <Link href="/contact" className="btn btn--signal">
+                  Get a proposal <ArrowIcon />
+                </Link>
+                <Link href="#process-heading" className="btn btn--ghost-light">
+                  See how it works
+                </Link>
+              </div>
+            </div>
+            <div className={styles['service-detail__audience']}>
+              <p className={styles['service-detail__audience-label']}>Who it&apos;s for</p>
+              <p>{service.whoItsFor}</p>
+              <p className={styles['service-detail__audience-label']}>Typical deliverables</p>
+              <ul>
+                {service.deliverables.slice(0, 3).map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
           </div>
-          <h1 className={styles['service-detail__title']}>{service.title}</h1>
-          <p className={styles['service-detail__summary']}>{service.summary}</p>
-          <p className={styles['service-detail__audience']}>
-            <strong>Who it&apos;s for:</strong> {service.whoItsFor}
-          </p>
         </div>
       </section>
 
@@ -230,30 +296,42 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
         </section>
       )}
 
-      {/* 7. CTA */}
-      <section className={styles['service-detail__cta']}>
+      {/* 7. Other services (internal linking) */}
+      <section
+        className={`${styles['service-detail__section']} ${styles['service-detail__section--alt']}`}
+        aria-labelledby="other-services-heading"
+      >
         <div className={styles['service-detail__inner']}>
-          <div className={styles['service-detail__cta-box']}>
-            <div>
-              <h2 className={styles['service-detail__cta-title']}>
-                Discuss {service.title} for your business
-              </h2>
-              <p className={styles['service-detail__cta-text']}>
-                Share your goals and preferred call time zone. We respond by email with clear next
-                steps.
-              </p>
-            </div>
-            <Link href="/contact" className={styles['service-detail__cta-btn']}>
-              Get a Proposal
-            </Link>
-          </div>
+          <h2 id="other-services-heading" className={styles['service-detail__heading']}>
+            Works well alongside
+          </h2>
+          <ul className={styles['service-detail__others']}>
+            {otherServices.map((item) => (
+              <li key={item.slug}>
+                <Link href={`/services/${item.slug}`} className={styles['service-detail__other']}>
+                  <span className={styles['service-detail__other-icon']}>
+                    <ServiceIcon name={item.icon} size={18} />
+                  </span>
+                  <span>{item.title}</span>
+                  <ArrowIcon size={14} />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+      <CtaBand
+        data={{
+          eyebrow: service.title,
+          heading: `Discuss ${service.title} for your business`,
+          body: 'Share your goals, current setup and time zone. We reply within one business day with practical next steps and, if it is a fit, a written scope.',
+          primary: { label: 'Get a proposal', href: '/contact' },
+          secondary: { label: 'See our work', href: '/portfolio' },
+        }}
       />
+
+      <JsonLd data={serviceJsonLd} />
     </div>
   );
 }

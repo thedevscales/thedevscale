@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { ArrowIcon, CheckIcon } from '@/components/ui/ArrowIcon';
 import type { HomeContent } from '@/content/home';
 import styles from './HeroSection.module.scss';
 
@@ -8,57 +9,93 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ data }: HeroSectionProps) {
-  const showDevPlaceholder = !data.media && process.env.NODE_ENV === 'development';
-  const hasRightColumn = Boolean(data.media) || showDevPlaceholder;
+  const [main, secondary, phone] = data.shots;
 
   return (
     <section className={styles.hero} aria-labelledby="hero-heading">
-      <div className={styles.hero__inner}>
-        <div
-          className={`${styles.hero__grid} ${hasRightColumn ? styles['hero__grid--split'] : ''}`}
-        >
-          <div className={styles.hero__content}>
-            <p className={styles.hero__eyebrow}>{data.eyebrow}</p>
-            <h1 id="hero-heading" className={styles.hero__title}>
-              {data.headline}
-            </h1>
-            <p className={styles.hero__subtext}>{data.subtext}</p>
+      <div className={styles.hero__glow} aria-hidden="true" />
+      <div className={styles.hero__grid}>
+        <div className={styles.hero__content}>
+          <p className={styles.hero__eyebrow}>
+            <span className={styles.hero__pulse} aria-hidden="true" />
+            {data.eyebrow}
+          </p>
+          <h1 id="hero-heading" className={styles.hero__title}>
+            {data.headline} <span className={styles.hero__highlight}>{data.highlight}</span>
+          </h1>
+          <p className={styles.hero__subtext}>{data.subtext}</p>
 
-            <div className={styles.hero__actions}>
-              <Link href={data.primaryCta.href} className={styles['hero__cta-primary']}>
-                {data.primaryCta.label}
-              </Link>
-              <Link href={data.secondaryCta.href} className={styles['hero__cta-secondary']}>
-                {data.secondaryCta.label}
-              </Link>
-            </div>
+          <div className={styles.hero__actions}>
+            <Link href={data.primaryCta.href} className="btn btn--signal">
+              {data.primaryCta.label}
+              <ArrowIcon />
+            </Link>
+            <Link href={data.secondaryCta.href} className="btn btn--ghost-light">
+              {data.secondaryCta.label}
+            </Link>
           </div>
 
-          {data.media && (
-            <div className={styles.hero__media}>
+          <ul className={styles.hero__assurances}>
+            {data.assurances.map((item) => (
+              <li key={item}>
+                <span className={styles.hero__check}>
+                  <CheckIcon size={13} />
+                </span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className={styles.hero__visual} aria-label="Examples of our recent work">
+          {main && (
+            <div className={`frame-browser ${styles['hero__shot-main']}`}>
+              <div className="frame-browser__bar" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </div>
               <Image
-                src={data.media.src}
-                alt={data.media.alt}
-                width={data.media.width}
-                height={data.media.height}
-                sizes="(max-width: 1024px) 100vw, 45vw"
+                src={main.src}
+                alt={main.alt}
+                width={main.width}
+                height={main.height}
                 priority
-                className={styles['hero__media-img']}
+                sizes="(max-width: 1024px) 90vw, 560px"
               />
             </div>
           )}
-
-          {showDevPlaceholder && (
-            <div className={styles['hero__media-slot']} aria-hidden="true">
-              <div className={styles['hero__media-slot-inner']}>
-                <span className={styles['hero__media-slot-label']}>Dev placeholder</span>
-                <p className={styles['hero__media-slot-text']}>
-                  Project screenshot or photo slot. Set <code>hero.media</code> in{' '}
-                  <code>src/content/home.ts</code>.
-                </p>
+          {secondary && (
+            <div className={`frame-browser ${styles['hero__shot-secondary']}`}>
+              <div className="frame-browser__bar" aria-hidden="true">
+                <span />
+                <span />
+                <span />
               </div>
+              <Image
+                src={secondary.src}
+                alt={secondary.alt}
+                width={secondary.width}
+                height={secondary.height}
+                sizes="(max-width: 1024px) 60vw, 340px"
+              />
             </div>
           )}
+          {phone && (
+            <div className={`frame-phone ${styles['hero__shot-phone']}`}>
+              <Image
+                src={phone.src}
+                alt={phone.alt}
+                width={phone.width}
+                height={phone.height}
+                sizes="(max-width: 1024px) 30vw, 170px"
+              />
+            </div>
+          )}
+          <div className={styles.hero__tag} aria-hidden="true">
+            <span className={styles['hero__tag-dot']} />
+            Designed, built &amp; marketed by one team
+          </div>
         </div>
       </div>
     </section>

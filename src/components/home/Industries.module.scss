@@ -1,0 +1,53 @@
+@use '../../styles/abstracts' as *;
+
+.industries__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-border);
+  border-left: 1px solid var(--color-border);
+
+  @include respond-up('md') {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-up('lg') {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.industries__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-8);
+  border-right: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: var(--color-surface);
+  }
+}
+
+.industries__num {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-teal);
+}
+
+.industries__name {
+  font-size: var(--text-xl);
+}
+
+.industries__need {
+  color: var(--color-text-secondary);
+}
+
+.industries__link {
+  margin-top: auto;
+  font-size: var(--text-sm);
+}

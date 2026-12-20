@@ -4,6 +4,10 @@ $colors: (
   'teal': #004a63,
   'teal-hover': #00384c,
   'teal-tint': #eef5f7,
+  'signal': #3ccfc1,
+  'signal-soft': #c9f2ee,
+  'ink': #060620,
+  'cream': #f7f6f2,
   'bg': #fff,
   'surface': #f3f5f8,
   'surface-alt': #e8ecf2,
@@ -46,6 +50,8 @@ $font-sizes: (
   '3xl': 1.875rem,
   '4xl': 2.25rem,
   '5xl': 3rem,
+  '6xl': 3.75rem,
+  '7xl': 4.5rem,
 );
 $line-heights: (
   'tight': 1.15,
@@ -65,6 +71,8 @@ $radii: (
   'sm': 0.25rem,
   'md': 0.5rem,
   'lg': 0.75rem,
+  'xl': 1.25rem,
+  '2xl': 1.75rem,
   'full': 9999px,
 );
 $shadows: (
@@ -77,6 +85,11 @@ $shadows: (
     0 4px 12px rgb(10 10 46 / 8%),
     0 2px 4px rgb(10 10 46 / 4%),
   ),
+  'lg': (
+    0 24px 48px -12px rgb(10 10 46 / 18%),
+    0 8px 16px -8px rgb(10 10 46 / 10%),
+  ),
+  'xl': 0 40px 80px -24px rgb(6 6 32 / 35%),
 );
 $breakpoints: (
   'sm': 640px,
@@ -84,4 +97,4 @@ $breakpoints: (
   'lg': 1024px,
   'xl': 1280px,
 );
-$container-max-width: 75rem;
+$container-max-width: 80rem;

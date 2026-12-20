@@ -7,24 +7,26 @@ interface HowWeWorkProps {
 
 export function HowWeWork({ data }: HowWeWorkProps) {
   return (
-    <section className={styles.process} aria-labelledby="process-heading">
-      <div className={styles.process__inner}>
-        <header className={styles.process__header}>
-          <p className={styles.process__eyebrow}>{data.eyebrow}</p>
-          <h2 id="process-heading" className={styles.process__heading}>
-            {data.heading}
-          </h2>
-          <p className={styles.process__intro}>{data.intro}</p>
+    <section
+      className={`section section--dark ${styles.process}`}
+      aria-labelledby="process-heading"
+    >
+      <div className="container">
+        <header className="section-head">
+          <p className="eyebrow">{data.eyebrow}</p>
+          <h2 id="process-heading">{data.heading}</h2>
+          <p>{data.intro}</p>
         </header>
 
         <ol className={styles.process__steps}>
           {data.steps.map((step) => (
             <li key={step.number} className={styles.process__step}>
-              <span className={styles.process__number} aria-hidden="true">
-                {step.number}
-              </span>
+              <span className={styles.process__number}>{step.number}</span>
               <h3 className={styles.process__title}>{step.title}</h3>
               <p className={styles.process__desc}>{step.description}</p>
+              <p className={styles.process__output}>
+                <span>You get</span> {step.output}
+              </p>
             </li>
           ))}
         </ol>
