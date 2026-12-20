@@ -75,7 +75,6 @@ export const siteConfig = {
   // Team inboxes listed in the footer
   contactEmails: [
     { label: 'Business enquiries', email: 'business@thedevscales.online' },
-    { label: 'Japjyot (direct)', email: 'japjyot@thedevscales.online' },
     { label: 'Support', email: 'support@thedevscales.online' },
   ],
   // 30-minute discovery call booking page
