@@ -154,8 +154,8 @@ export default function ServicesPage() {
           eyebrow: 'Free consultation',
           heading: 'Not sure which mix is right? Ask us.',
           body: 'Tell us your goals and budget range. We will recommend where to start, and say so if we are not the right fit.',
-          primary: { label: 'Book a free consultation', href: '/contact' },
-          secondary: { label: 'See our work', href: '/portfolio' },
+          primary: { label: 'Book a free 30-min call', href: siteConfig.calendlyUrl },
+          secondary: { label: 'Send a project brief', href: '/contact' },
         }}
       />
       <JsonLd data={jsonLd} />

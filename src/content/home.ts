@@ -122,7 +122,10 @@ export const homeContent: HomeContent = {
     highlight: 'the right people to it.',
     subtext:
       'thedevscale is one remote team for web development, SEO, paid ads and content. Businesses worldwide work with us when they want a site that loads fast, ranks for the right searches and turns clicks into enquiries, without managing three separate vendors.',
-    primaryCta: { label: 'Book a free consultation', href: '/contact' },
+    primaryCta: {
+      label: 'Book a free consultation',
+      href: 'https://calendly.com/thedevscales-info/30min',
+    },
     secondaryCta: { label: 'See our work', href: '/portfolio' },
     assurances: [
       'Fixed, written scope before work starts',
@@ -359,7 +362,10 @@ export const homeContent: HomeContent = {
     eyebrow: 'Start with a conversation',
     heading: 'Tell us where growth is stuck. We will tell you honestly what we would fix first.',
     body: 'Send a short note about your business, your goals and your time zone. You will get a reply within one business day with practical next steps, not a sales sequence.',
-    primary: { label: 'Book a free consultation', href: '/contact' },
-    secondary: { label: 'Explore services', href: '/services' },
+    primary: {
+      label: 'Book a free 30-min call',
+      href: 'https://calendly.com/thedevscales-info/30min',
+    },
+    secondary: { label: 'Send a project brief', href: '/contact' },
   },
 };

@@ -53,6 +53,16 @@ export default function ContactPage() {
               </li>
             </ol>
 
+            <div className={styles.contact__call}>
+              <p className={styles['contact__call-title']}>Prefer to talk it through?</p>
+              <p className={styles['contact__call-text']}>
+                Pick a time for a free 30-minute call. No preparation needed.
+              </p>
+              <a href="#book-a-call" className="btn btn--primary">
+                Book a 30-min call
+              </a>
+            </div>
+
             <div className={styles.contact__direct}>
               <h2 className={styles['contact__direct-heading']}>Direct Email</h2>
               <a href={`mailto:${siteConfig.email}`} className={styles['contact__direct-link']}>
@@ -68,6 +78,39 @@ export default function ContactPage() {
           <ContactForm />
         </div>
       </div>
+
+      <section
+        id="book-a-call"
+        className={styles.contact__booking}
+        aria-labelledby="booking-heading"
+      >
+        <div className={styles.contact__inner}>
+          <header className={styles['contact__booking-head']}>
+            <p className="eyebrow">Schedule a meeting</p>
+            <h2 id="booking-heading">Book a free 30-minute call</h2>
+            <p>
+              Choose a slot that suits your time zone. We will talk through your goals, current
+              setup and budget, and you will leave with clear next steps.
+            </p>
+          </header>
+          <div className={styles['contact__booking-frame']}>
+            <iframe
+              src={`${siteConfig.calendlyUrl}?hide_gdpr_banner=1&primary_color=004a63`}
+              title="Book a 30-minute call with thedevscale on Calendly"
+              loading="lazy"
+              width="100%"
+              height="720"
+            />
+          </div>
+          <p className={styles['contact__booking-fallback']}>
+            Calendar not loading?{' '}
+            <a href={siteConfig.calendlyUrl} target="_blank" rel="noopener noreferrer">
+              Open the booking page in a new tab
+            </a>
+            .
+          </p>
+        </div>
+      </section>
     </div>
   );
 }

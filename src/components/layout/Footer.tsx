@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { siteConfig, type SocialLink } from '@/config/site';
+import { SmartLink } from '@/components/ui/SmartLink';
 import { SocialLinks } from './SocialLinks';
 import styles from './Footer.module.scss';
 
@@ -19,9 +20,9 @@ export function Footer() {
               Free consultation, honest advice, and a written scope before any work starts.
             </p>
           </div>
-          <Link href={siteConfig.announcement.href} className="btn btn--signal">
-            Book a free consultation
-          </Link>
+          <SmartLink href={siteConfig.calendlyUrl} className="btn btn--signal">
+            Book a free 30-min call
+          </SmartLink>
         </div>
 
         <div className={styles.footer__grid}>

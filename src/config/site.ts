@@ -72,11 +72,13 @@ export const siteConfig = {
     { platform: 'instagram', label: 'thedevscale on Instagram', href: '' },
     { platform: 'linkedin', label: 'thedevscale on LinkedIn', href: '' },
   ] satisfies SocialLink[],
+  // 30-minute discovery call booking page
+  calendlyUrl: 'https://calendly.com/thedevscales-info/30min',
   announcement: {
     text: 'Now booking new projects: get a free website & marketing consultation',
     shortText: 'Free website & marketing consultation',
     linkLabel: 'Book a call',
-    href: '/contact',
+    href: 'https://calendly.com/thedevscales-info/30min',
   },
   services: serviceLinks,
   nav: navItems,

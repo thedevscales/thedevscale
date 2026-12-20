@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { SmartLink } from '@/components/ui/SmartLink';
 import { siteConfig, type SocialLink } from '@/config/site';
 import { SocialLinks } from './SocialLinks';
 import styles from './TopBar.module.scss';
@@ -10,7 +10,7 @@ export function TopBar() {
   return (
     <div className={styles['top-bar']}>
       <div className={styles['top-bar__inner']}>
-        <Link href={announcement.href} className={styles['top-bar__announcement']}>
+        <SmartLink href={announcement.href} className={styles['top-bar__announcement']}>
           <span className={styles['top-bar__badge']}>New</span>
           <span className={styles['top-bar__text-full']}>{announcement.text}</span>
           <span className={styles['top-bar__text-short']}>{announcement.shortText}</span>
@@ -31,7 +31,7 @@ export function TopBar() {
               <path d="m13 6 6 6-6 6" />
             </svg>
           </span>
-        </Link>
+        </SmartLink>
 
         <div className={styles['top-bar__side']}>
           <a href={`mailto:${siteConfig.email}`} className={styles['top-bar__email']}>
