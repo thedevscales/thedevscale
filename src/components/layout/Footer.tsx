@@ -107,6 +107,14 @@ export function Footer() {
                   <span>{siteConfig.email}</span>
                 </a>
               </li>
+              {siteConfig.contactEmails.map((item) => (
+                <li key={item.email} className={styles['footer__email-item']}>
+                  <span className={styles['footer__email-label']}>{item.label}</span>
+                  <a href={`mailto:${item.email}`} className={styles['footer__email-link']}>
+                    {item.email}
+                  </a>
+                </li>
+              ))}
               <li>
                 <span className={styles.footer__regions}>{siteConfig.worldwideLine}</span>
               </li>

@@ -27,7 +27,7 @@
   }
 
   @include respond-up('lg') {
-    grid-template-columns: 1.3fr 0.75fr 2.05fr 1fr;
+    grid-template-columns: 1.25fr 0.7fr 1.85fr 1.3fr;
     gap: var(--space-8);
   }
 }
@@ -140,6 +140,38 @@
 .footer__chevron {
   font-weight: var(--weight-bold);
   color: var(--color-text-inverse-body);
+}
+
+.footer__email-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: var(--space-2);
+}
+
+.footer__email-label {
+  font-size: 0.75rem;
+  font-weight: var(--weight-semibold);
+  color: var(--color-signal);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.footer__email-link {
+  font-size: var(--text-footer);
+  color: var(--color-text-inverse);
+  overflow-wrap: break-word;
+  border-radius: var(--radius-sm);
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-text-inverse);
+    outline-offset: 2px;
+  }
 }
 
 .footer__regions {
