@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { siteConfig, type SocialLink } from '@/config/site';
-import { SocialIcon } from '@/components/icons/SocialIcon';
+import { SocialLinks } from './SocialLinks';
 import styles from './Footer.module.scss';
 
 export function Footer() {
@@ -12,6 +12,18 @@ export function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={styles.footer__inner}>
+        <div className={styles.footer__cta}>
+          <div>
+            <p className={styles['footer__cta-title']}>Ready to grow your business online?</p>
+            <p className={styles['footer__cta-text']}>
+              Free consultation, honest advice, and a written scope before any work starts.
+            </p>
+          </div>
+          <Link href={siteConfig.announcement.href} className="btn btn--signal">
+            Book a free consultation
+          </Link>
+        </div>
+
         <div className={styles.footer__grid}>
           <div className={styles.footer__brand}>
             <Link href="/" className={styles.footer__logo} aria-label={`${siteConfig.name} home`}>
@@ -27,6 +39,17 @@ export function Footer() {
               />
             </Link>
             <p className={styles.footer__about}>{siteConfig.aboutSummary}</p>
+            {socials.length > 0 && (
+              <div className={styles.footer__follow}>
+                <p className={styles['footer__follow-label']}>Follow us</p>
+                <SocialLinks
+                  links={socials}
+                  listClassName={styles.footer__socials}
+                  itemClassName={styles['footer__social-link']}
+                  size={18}
+                />
+              </div>
+            )}
           </div>
 
           <div className={styles.footer__col}>
@@ -87,24 +110,6 @@ export function Footer() {
                 <span className={styles.footer__regions}>{siteConfig.worldwideLine}</span>
               </li>
             </ul>
-
-            {socials.length > 0 && (
-              <ul className={styles.footer__socials} aria-label="Social links">
-                {socials.map((item) => (
-                  <li key={item.href}>
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={item.label}
-                      className={styles['footer__social-link']}
-                    >
-                      <SocialIcon platform={item.platform} size={18} />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
           </div>
         </div>
 
