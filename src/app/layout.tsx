@@ -80,7 +80,9 @@ const siteJsonLd = {
         'Content marketing',
         'Virtual assistant services',
       ],
-      sameAs: (siteConfig.social as readonly SocialLink[]).map((item) => item.href),
+      sameAs: (siteConfig.social as readonly SocialLink[])
+        .map((item) => item.href)
+        .filter((href) => href.trim().length > 0),
     },
     {
       '@type': 'WebSite',

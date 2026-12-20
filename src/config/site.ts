@@ -3,7 +3,7 @@ import { getPublishedProjects } from '@/content/projects';
 import { googleReviews } from '@/content/reviews';
 import { services, type ServiceItem } from '@/content/services';
 
-export type SocialPlatform = 'github' | 'linkedin' | 'x';
+export type SocialPlatform = 'github' | 'linkedin' | 'x' | 'instagram';
 
 export interface SocialLink {
   platform: SocialPlatform;
@@ -65,7 +65,19 @@ export const siteConfig = {
     worded: '/brand/thedevscale-worded.png',
     square: '/brand/thedevscale-square.png',
   },
-  social: [] satisfies SocialLink[],
+  // Social profiles shown in the top bar and footer.
+  // TODO: paste the real profile URLs into `href`. While `href` is empty the icon is shown
+  // but not clickable, and it is left out of the structured data (sameAs).
+  social: [
+    { platform: 'instagram', label: 'thedevscale on Instagram', href: '' },
+    { platform: 'linkedin', label: 'thedevscale on LinkedIn', href: '' },
+  ] satisfies SocialLink[],
+  announcement: {
+    text: 'Now booking new projects: get a free website & marketing consultation',
+    shortText: 'Free website & marketing consultation',
+    linkLabel: 'Book a call',
+    href: '/contact',
+  },
   services: serviceLinks,
   nav: navItems,
   cta: {
