@@ -98,6 +98,14 @@ const siteJsonLd = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${display.variable}`}>
+      <head>
+        {/* Google AdSense */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3918065067173232"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body>
         <a href="#main-content" className="skip-link">
           Skip to main content
