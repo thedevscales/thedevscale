@@ -10,7 +10,6 @@ export const metadata: Metadata = {
     url: `${siteConfig.url}/privacy`,
     title: `Privacy Policy | ${siteConfig.name}`,
     description: `Privacy Policy for ${siteConfig.name} covering GDPR, UK GDPR, CCPA, and PIPEDA basics.`,
-    images: [{ url: siteConfig.logos.worded, width: 1661, height: 232, alt: siteConfig.name }],
   },
 };
 

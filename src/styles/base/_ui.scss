@@ -1,0 +1,245 @@
+@use '../abstracts/mixins' as mx;
+
+// Shared, global UI primitives used across pages.
+// Section-specific styling stays in CSS Modules.
+
+.container {
+  @include mx.container;
+}
+
+.section {
+  padding-block: var(--space-16);
+
+  @include mx.respond-up('md') {
+    padding-block: var(--space-20);
+  }
+
+  @include mx.respond-up('lg') {
+    padding-block: 7rem;
+  }
+}
+
+.section--tint {
+  background-color: var(--color-surface);
+}
+
+.section--cream {
+  background-color: var(--color-cream);
+}
+
+.section--dark {
+  color: var(--color-text-inverse);
+  background-color: var(--color-ink);
+
+  h2,
+  h3,
+  h4 {
+    color: var(--color-text-inverse);
+  }
+
+  p {
+    color: var(--color-text-inverse-body);
+  }
+}
+
+.eyebrow {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  font-size: 0.8125rem;
+  font-weight: var(--weight-semibold);
+  color: var(--color-teal);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+
+  &::before {
+    width: 1.5rem;
+    height: 2px;
+    content: '';
+    background-color: currentcolor;
+    border-radius: 2px;
+  }
+
+  .section--dark & {
+    color: var(--color-signal);
+  }
+}
+
+.section-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 46rem;
+  margin-bottom: var(--space-12);
+
+  p {
+    font-size: var(--text-lg);
+    line-height: var(--leading-normal);
+  }
+}
+
+.section-head--center {
+  align-items: center;
+  margin-inline: auto;
+  text-align: center;
+
+  p {
+    margin-inline: auto;
+  }
+}
+
+.section-head--split {
+  @include mx.respond-up('lg') {
+    flex-direction: row;
+    gap: var(--space-12);
+    align-items: flex-end;
+    justify-content: space-between;
+    max-width: none;
+
+    > div {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      max-width: 40rem;
+    }
+  }
+}
+
+.btn {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: var(--space-3) var(--space-6);
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.18s ease;
+
+  @include mx.focus-ring;
+
+  svg {
+    transition: transform 0.18s ease;
+  }
+
+  &:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+.btn--primary {
+  color: var(--color-text-inverse);
+  background-color: var(--color-teal);
+
+  &:hover {
+    background-color: var(--color-teal-hover);
+  }
+}
+
+.btn--signal {
+  color: var(--color-ink);
+  background-color: var(--color-signal);
+
+  &:hover {
+    background-color: var(--color-signal-soft);
+  }
+}
+
+.btn--outline {
+  color: var(--color-navy);
+  background-color: transparent;
+  border-color: var(--color-border-strong);
+
+  &:hover {
+    border-color: var(--color-navy);
+  }
+}
+
+.btn--ghost-light {
+  color: var(--color-text-inverse);
+  background-color: rgb(255 255 255 / 6%);
+  border-color: rgb(255 255 255 / 28%);
+
+  &:hover {
+    background-color: rgb(255 255 255 / 12%);
+    border-color: rgb(255 255 255 / 60%);
+  }
+}
+
+.text-link {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  font-weight: var(--weight-semibold);
+  color: var(--color-teal);
+  text-decoration: none;
+
+  @include mx.focus-ring;
+
+  svg {
+    transition: transform 0.18s ease;
+  }
+
+  &:hover svg {
+    transform: translateX(3px);
+  }
+
+  .section--dark & {
+    color: var(--color-signal);
+  }
+}
+
+// Device frames used to present real work screenshots
+.frame-browser {
+  overflow: hidden;
+  background-color: var(--color-bg);
+  border: 1px solid rgb(10 10 46 / 10%);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+
+  &__bar {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    height: 1.75rem;
+    padding-inline: var(--space-3);
+    background-color: #eef1f5;
+    border-bottom: 1px solid rgb(10 10 46 / 8%);
+
+    span {
+      width: 8px;
+      height: 8px;
+      background-color: #c5ccd8;
+      border-radius: 50%;
+    }
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+.frame-phone {
+  padding: 7px;
+  background-color: #11112e;
+  border-radius: 2rem;
+  box-shadow: var(--shadow-xl);
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 1.55rem;
+  }
+}

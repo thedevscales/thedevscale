@@ -14,6 +14,15 @@ import styles from './Portfolio.module.scss';
 
 type NavId = 'all' | PortfolioServiceId;
 
+// Service pages that explain how a non-visual deliverable is produced (internal linking)
+const servicePageFor: Partial<Record<PortfolioServiceId, string>> = {
+  'web-development': '/services/website-design-development',
+  seo: '/services/seo',
+  'virtual-assistant': '/services/virtual-assistant-services',
+  'content-writing': '/services/content-marketing',
+  'digital-marketing': '/services/social-media-marketing',
+};
+
 interface PortfolioClientProps {
   services: readonly PortfolioServiceSection[];
   items: readonly PortfolioItem[];
@@ -234,8 +243,14 @@ export function PortfolioClient({ services, items }: PortfolioClientProps) {
             <ul className={styles.portfolio__grid}>
               {sectionItems.map((item) => {
                 const isClient = item.type === 'client';
-                const badgeLabel = isClient ? 'Client work' : 'Concept build';
-                const proofUrl = item.proofUrl?.trim();
+                const isFramework = !item.image && !isClient;
+                const badgeLabel = isClient
+                  ? 'Client work'
+                  : isFramework
+                    ? 'Service framework'
+                    : 'Concept build';
+                const proofUrl =
+                  item.proofUrl?.trim() || (isFramework ? servicePageFor[item.service] : undefined);
                 const isExternalProof = Boolean(
                   proofUrl && (proofUrl.startsWith('http://') || proofUrl.startsWith('https://')),
                 );
@@ -352,7 +367,7 @@ export function PortfolioClient({ services, items }: PortfolioClientProps) {
                             </a>
                           ) : (
                             <Link href={proofUrl} className={styles['portfolio__proof-link']}>
-                              View project &rarr;
+                              {isFramework ? 'How we deliver this' : 'View project'} &rarr;
                             </Link>
                           )}
                         </div>

@@ -1,39 +1,53 @@
-import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
+import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { TopBar } from '@/components/layout/TopBar';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { siteConfig, type SocialLink } from '@/config/site';
 import '@/styles/main.scss';
 
-const inter = Inter({
-  subsets: ['latin'],
+// Self-hosted variable fonts (SIL OFL): no runtime request to Google Fonts.
+const inter = localFont({
+  src: '../fonts/Inter-Variable.woff2',
+  weight: '100 900',
   display: 'swap',
   variable: '--font-inter',
+});
+
+const display = localFont({
+  src: '../fonts/BricolageGrotesque-Variable.woff2',
+  weight: '200 800',
+  display: 'swap',
+  variable: '--font-display-face',
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — ${siteConfig.tagline}`,
+    default: `${siteConfig.name}: ${siteConfig.tagline}`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  applicationName: siteConfig.name,
   openGraph: {
     type: 'website',
     siteName: siteConfig.name,
-    title: `${siteConfig.name} — ${siteConfig.tagline}`,
+    locale: 'en_US',
+    title: `${siteConfig.name}: ${siteConfig.tagline}`,
     description: siteConfig.description,
     url: siteConfig.url,
-    images: [
-      {
-        url: siteConfig.logos.worded,
-        width: 1661,
-        height: 232,
-        alt: siteConfig.name,
-      },
-    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${siteConfig.name}: ${siteConfig.tagline}`,
+    description: siteConfig.description,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-image-preview': 'large' },
   },
   icons: {
     icon: siteConfig.logos.square,
@@ -41,21 +55,47 @@ export const metadata: Metadata = {
   },
 };
 
-const organizationJsonLd = {
+export const viewport: Viewport = {
+  themeColor: '#060620',
+};
+
+const siteJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: siteConfig.name,
-  url: siteConfig.url,
-  logo: `${siteConfig.url}${siteConfig.logos.worded}`,
-  email: siteConfig.email,
-  sameAs: (siteConfig.social as readonly SocialLink[]).map((item) => item.href),
-  areaServed: 'Worldwide',
-  description: siteConfig.description,
+  '@graph': [
+    {
+      '@type': 'ProfessionalService',
+      '@id': `${siteConfig.url}/#organization`,
+      name: siteConfig.name,
+      url: siteConfig.url,
+      logo: `${siteConfig.url}${siteConfig.logos.square}`,
+      image: `${siteConfig.url}${siteConfig.logos.worded}`,
+      email: siteConfig.email,
+      description: siteConfig.description,
+      areaServed: 'Worldwide',
+      knowsAbout: [
+        'Website development',
+        'Search engine optimization',
+        'Google Ads',
+        'Social media marketing',
+        'Content marketing',
+        'Virtual assistant services',
+      ],
+      sameAs: (siteConfig.social as readonly SocialLink[]).map((item) => item.href),
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteConfig.url}/#website`,
+      name: siteConfig.name,
+      url: siteConfig.url,
+      publisher: { '@id': `${siteConfig.url}/#organization` },
+      inLanguage: 'en',
+    },
+  ],
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={`${inter.variable} ${display.variable}`}>
       <body>
         <a href="#main-content" className="skip-link">
           Skip to main content
@@ -64,10 +104,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Header />
         <main id="main-content">{children}</main>
         <Footer />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
-        />
+        <JsonLd data={siteJsonLd} />
       </body>
     </html>
   );

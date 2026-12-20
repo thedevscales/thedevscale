@@ -13,7 +13,6 @@ export const metadata: Metadata = {
     url: `${siteConfig.url}/reviews`,
     title: `Reviews | ${siteConfig.name}`,
     description: `Verified Google reviews for ${siteConfig.name}.`,
-    images: [{ url: siteConfig.logos.worded, width: 1661, height: 232, alt: siteConfig.name }],
   },
 };
 

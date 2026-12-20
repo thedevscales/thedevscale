@@ -1,0 +1,33 @@
+@use '../../styles/abstracts' as *;
+
+.commitments__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  @include respond-up('md') {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-up('lg') {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.commitments__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-8) var(--space-6);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-signal);
+  border-radius: var(--radius-lg);
+}
+
+.commitments__title {
+  font-size: var(--text-lg);
+}

@@ -10,7 +10,6 @@ export const metadata: Metadata = {
     url: `${siteConfig.url}/terms`,
     title: `Terms | ${siteConfig.name}`,
     description: `Terms of Use for ${siteConfig.name}.`,
-    images: [{ url: siteConfig.logos.worded, width: 1661, height: 232, alt: siteConfig.name }],
   },
 };
 

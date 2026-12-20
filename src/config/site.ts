@@ -51,13 +51,14 @@ const navItems: NavItem[] = [
 
 export const siteConfig = {
   name: 'thedevscale',
-  tagline: 'Websites, search, marketing, and operational support for businesses worldwide.',
+  tagline: 'Digital marketing & web development agency',
   description:
-    'thedevscale is a digital agency offering website development, SEO, digital marketing, mobile app development, content writing, virtual assistant support, and RPO staffing for clients worldwide.',
+    'thedevscale is a remote digital marketing and web development agency. We build fast websites, then grow them with SEO, Google Ads, social media and content marketing for businesses worldwide.',
   aboutSummary:
     'thedevscale is a digital agency building websites, search visibility, digital marketing, and operational support for businesses worldwide. We focus on clear scope, direct communication, and reliable delivery.',
   worldwideLine: 'Working with clients worldwide',
-  url: 'https://thedevscale.online',
+  url: 'https://thedevscales.online',
+  // CONFIRM: this mailbox is still on thedevscale.online (no 's'); switch once info@thedevscales.online receives mail
   email: 'info@thedevscale.online',
   googleReviewUrl: process.env.NEXT_PUBLIC_GOOGLE_REVIEW_URL ?? process.env.GOOGLE_REVIEW_URL ?? '',
   logos: {

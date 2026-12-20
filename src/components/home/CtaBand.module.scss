@@ -1,70 +1,71 @@
 @use '../../styles/abstracts' as *;
 
-.cta-band {
+.cta {
   padding-block: var(--space-16);
-  color: var(--color-text-inverse);
-  background-color: var(--color-teal);
-}
+  background-color: var(--color-bg);
 
-.cta-band__inner {
-  @include container;
-
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
-  align-items: flex-start;
-  justify-content: space-between;
-
-  @include respond-up('md') {
-    flex-direction: row;
-    gap: var(--space-10);
-    align-items: center;
+  @include respond-up('lg') {
+    padding-block: var(--space-20);
   }
 }
 
-.cta-band__content {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  max-width: 38rem;
+.cta__inner {
+  @include container;
 }
 
-.cta-band__heading {
+.cta__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-10) var(--space-6);
+  overflow: hidden;
+  background-color: var(--color-ink);
+  background-image:
+    radial-gradient(circle at 100% 0%, rgb(60 207 193 / 28%) 0%, transparent 45%),
+    radial-gradient(circle at 0% 100%, rgb(0 74 99 / 60%) 0%, transparent 50%);
+  border-radius: var(--radius-2xl);
+
+  @include respond-up('md') {
+    padding: var(--space-16) var(--space-12);
+  }
+
+  @include respond-up('lg') {
+    flex-direction: row;
+    gap: var(--space-12);
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.cta__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 44rem;
+}
+
+.cta__eyebrow {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-signal);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.cta__heading {
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
   color: var(--color-text-inverse);
 }
 
-.cta-band__body {
-  font-size: var(--text-md);
-  line-height: var(--leading-normal);
+.cta__body {
+  font-size: var(--text-lg);
   color: var(--color-text-inverse-body);
 }
 
-.cta-band__button {
-  display: inline-flex;
+.cta__actions {
+  display: flex;
   flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-3) var(--space-6);
-  font-size: var(--text-base);
-  font-weight: var(--weight-semibold);
-  color: var(--color-teal);
-  white-space: nowrap;
-  background-color: var(--color-bg);
-  border-radius: var(--radius-sm);
-  transition: background-color 0.15s ease;
-
-  &:hover {
-    background-color: var(--color-surface-alt);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--color-text-inverse);
-    outline-offset: 2px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cta-band__button {
-    transition: none;
-  }
+  flex-wrap: wrap;
+  gap: var(--space-3);
 }

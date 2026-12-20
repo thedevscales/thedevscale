@@ -6,14 +6,13 @@ import { getVisibleTeamMembers } from '@/content/team';
 import styles from './AboutPage.module.scss';
 
 export const metadata: Metadata = {
-  title: 'About',
+  title: 'About Us: A Remote Digital Marketing & Web Team',
   description: `Learn about ${siteConfig.name} — how we work, what we do, what we don't do, and how to reach our team.`,
   alternates: { canonical: '/about' },
   openGraph: {
     url: `${siteConfig.url}/about`,
-    title: `About | ${siteConfig.name}`,
+    title: `About ${siteConfig.name}: A Remote Digital Marketing & Web Team`,
     description: `Learn about ${siteConfig.name} — how we work, what we do, what we don't do, and how to reach our team.`,
-    images: [{ url: siteConfig.logos.worded, width: 1661, height: 232, alt: siteConfig.name }],
   },
 };
 
