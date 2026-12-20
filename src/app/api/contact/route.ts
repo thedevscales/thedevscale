@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { siteConfig } from '@/config/site';
 import { contactSchema } from '@/lib/contact-schema';
+import { appendEnquiryToSheet } from '@/lib/google-sheets';
 
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
 const RATE_LIMIT_MAX = 5;
@@ -70,8 +71,18 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true });
   }
 
+  // 1. Record the enquiry in the Google Sheet (if configured)
+  const sheetResult = await appendEnquiryToSheet(data, {
+    submittedAt: new Date().toISOString(),
+    pageUrl: request.headers.get('referer') ?? '',
+  });
+
+  // 2. Email notification + auto-reply via Resend (if configured)
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
+    if (sheetResult === true) {
+      return NextResponse.json({ ok: true });
+    }
     return NextResponse.json(
       {
         error: `Email delivery is not configured right now. Please email ${siteConfig.email} directly.`,
@@ -79,7 +90,6 @@ export async function POST(request: Request) {
       { status: 503 },
     );
   }
-
   const resend = new Resend(apiKey);
   const fromAddress =
     process.env.RESEND_FROM_EMAIL ?? `${siteConfig.name} <noreply@thedevscale.online>`;
@@ -133,6 +143,10 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ ok: true });
   } catch {
+    // The enquiry is already saved in the sheet, so the visitor does not need to resend it
+    if (sheetResult === true) {
+      return NextResponse.json({ ok: true });
+    }
     return NextResponse.json(
       {
         error: `Unable to send your message right now. Please email ${siteConfig.email} directly.`,

@@ -1,11 +1,11 @@
 @use '../../styles/abstracts' as *;
 
 .contact {
-  padding-block: var(--space-16);
+  padding-top: var(--space-16);
   background-color: var(--color-surface);
 
   @include respond-up('lg') {
-    padding-block: var(--space-20);
+    padding-top: var(--space-20);
   }
 }
 
@@ -119,5 +119,80 @@
 
   p {
     font-size: var(--text-sm);
+  }
+}
+
+.contact__call {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  align-items: flex-start;
+  padding: var(--space-6);
+  margin-bottom: var(--space-8);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-signal);
+  border-radius: var(--radius-lg);
+}
+
+.contact__call-title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  color: var(--color-navy);
+}
+
+.contact__call-text {
+  font-size: var(--text-sm);
+}
+
+.contact__booking {
+  padding-block: var(--space-16);
+  margin-top: var(--space-16);
+  scroll-margin-top: 5rem;
+  background-color: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+
+  @include respond-up('lg') {
+    padding-block: var(--space-20);
+  }
+}
+
+.contact__booking-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  align-items: center;
+  max-width: 42rem;
+  margin: 0 auto var(--space-10);
+  text-align: center;
+
+  p {
+    margin-inline: auto;
+  }
+}
+
+.contact__booking-frame {
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+
+  iframe {
+    display: block;
+    width: 100%;
+    min-height: 720px;
+    border: 0;
+  }
+}
+
+.contact__booking-fallback {
+  margin: var(--space-4) auto 0;
+  font-size: var(--text-sm);
+  text-align: center;
+
+  a {
+    font-weight: var(--weight-semibold);
+    color: var(--color-teal);
   }
 }

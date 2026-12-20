@@ -175,7 +175,7 @@ export default function PortfolioPage() {
           heading: 'Have something similar in mind?',
           body: 'Share what you are building or fixing and your time zone. We will reply within one business day with an honest view on scope, timeline and cost.',
           primary: { label: 'Get a proposal', href: '/contact' },
-          secondary: { label: 'See our services', href: '/services' },
+          secondary: { label: 'Book a 30-min call', href: siteConfig.calendlyUrl },
         }}
       />
       <JsonLd data={collectionJsonLd} />

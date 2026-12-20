@@ -327,7 +327,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
           heading: `Discuss ${service.title} for your business`,
           body: 'Share your goals, current setup and time zone. We reply within one business day with practical next steps and, if it is a fit, a written scope.',
           primary: { label: 'Get a proposal', href: '/contact' },
-          secondary: { label: 'See our work', href: '/portfolio' },
+          secondary: { label: 'Book a 30-min call', href: siteConfig.calendlyUrl },
         }}
       />
 

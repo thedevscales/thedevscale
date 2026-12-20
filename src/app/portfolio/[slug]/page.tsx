@@ -395,7 +395,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
           heading: `Let us scope your ${project.clientIndustry.toLowerCase()} project`,
           body: 'Tell us what you need and your time zone. You will get a written scope with milestones and a fixed price before any work starts.',
           primary: { label: 'Get a proposal', href: '/contact' },
-          secondary: { label: 'Browse more work', href: '/portfolio' },
+          secondary: { label: 'Book a 30-min call', href: siteConfig.calendlyUrl },
         }}
       />
       <JsonLd data={jsonLd} />

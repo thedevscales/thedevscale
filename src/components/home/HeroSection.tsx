@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { SmartLink } from '@/components/ui/SmartLink';
 import { ArrowIcon, CheckIcon } from '@/components/ui/ArrowIcon';
 import type { HomeContent } from '@/content/home';
 import styles from './HeroSection.module.scss';
@@ -26,10 +27,10 @@ export function HeroSection({ data }: HeroSectionProps) {
           <p className={styles.hero__subtext}>{data.subtext}</p>
 
           <div className={styles.hero__actions}>
-            <Link href={data.primaryCta.href} className="btn btn--signal">
+            <SmartLink href={data.primaryCta.href} className="btn btn--signal">
               {data.primaryCta.label}
               <ArrowIcon />
-            </Link>
+            </SmartLink>
             <Link href={data.secondaryCta.href} className="btn btn--ghost-light">
               {data.secondaryCta.label}
             </Link>

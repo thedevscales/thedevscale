@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { SmartLink } from '@/components/ui/SmartLink';
 import { ArrowIcon } from '@/components/ui/ArrowIcon';
 import type { CtaLink } from '@/content/home';
 import styles from './CtaBand.module.scss';
@@ -24,14 +24,14 @@ export function CtaBand({ data }: { data: CtaBandData }) {
             <p className={styles.cta__body}>{data.body}</p>
           </div>
           <div className={styles.cta__actions}>
-            <Link href={data.primary.href} className="btn btn--signal">
+            <SmartLink href={data.primary.href} className="btn btn--signal">
               {data.primary.label}
               <ArrowIcon />
-            </Link>
+            </SmartLink>
             {data.secondary && (
-              <Link href={data.secondary.href} className="btn btn--ghost-light">
+              <SmartLink href={data.secondary.href} className="btn btn--ghost-light">
                 {data.secondary.label}
-              </Link>
+              </SmartLink>
             )}
           </div>
         </div>
