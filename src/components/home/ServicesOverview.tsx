@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ServiceIcon } from '@/components/icons/ServiceIcon';
+import { ServiceBadge } from '@/components/icons/ServiceBadge';
 import { ArrowIcon } from '@/components/ui/ArrowIcon';
 import type { HomeContent } from '@/content/home';
 import styles from './ServicesOverview.module.scss';
@@ -27,9 +27,7 @@ export function ServicesOverview({ data }: ServicesOverviewProps) {
               className={`${styles.services__card} ${index < 2 ? styles['services__card--wide'] : ''}`}
             >
               <div className={styles['services__card-top']}>
-                <span className={styles.services__icon}>
-                  <ServiceIcon name={service.icon} size={22} />
-                </span>
+                <ServiceBadge name={service.icon} size="md" className={styles.services__icon} />
                 <span className={styles.services__index} aria-hidden="true">
                   0{index + 1}
                 </span>

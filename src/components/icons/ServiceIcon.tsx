@@ -60,6 +60,15 @@ export function ServiceIcon({ name, size = 22 }: ServiceIconProps) {
           <path d="M16 17H8" />
         </svg>
       );
+    case 'grid':
+      return (
+        <svg {...shared}>
+          <rect x="3" y="3" width="7" height="7" rx="1.5" />
+          <rect x="14" y="3" width="7" height="7" rx="1.5" />
+          <rect x="3" y="14" width="7" height="7" rx="1.5" />
+          <rect x="14" y="14" width="7" height="7" rx="1.5" />
+        </svg>
+      );
     case 'headphones':
       return (
         <svg {...shared}>

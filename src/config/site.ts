@@ -1,7 +1,7 @@
 import { blogPosts } from '@/content/blog';
 import { getPublishedProjects } from '@/content/projects';
 import { googleReviews } from '@/content/reviews';
-import { services, type ServiceItem } from '@/content/services';
+import { services, type ServiceItem, type ServiceIconName } from '@/content/services';
 
 export type SocialPlatform = 'github' | 'linkedin' | 'x' | 'instagram';
 
@@ -15,6 +15,7 @@ export interface NavChildItem {
   label: string;
   href: string;
   featured?: boolean;
+  icon?: ServiceIconName;
 }
 
 export interface NavItem {
@@ -33,6 +34,7 @@ const serviceLinks: NavChildItem[] = orderedServices.map((service) => ({
   label: service.title,
   href: `/services/${service.slug}`,
   featured: service.featured,
+  icon: service.icon,
 }));
 
 const navItems: NavItem[] = [
@@ -41,7 +43,7 @@ const navItems: NavItem[] = [
   {
     label: 'Services',
     href: '/services',
-    children: [{ label: 'All Services', href: '/services' }, ...serviceLinks],
+    children: [{ label: 'All Services', href: '/services', icon: 'grid' }, ...serviceLinks],
   },
   ...(getPublishedProjects().length > 0 ? [{ label: 'Portfolio', href: '/portfolio' }] : []),
   ...(googleReviews.length > 0 ? [{ label: 'Reviews', href: '/reviews' }] : []),

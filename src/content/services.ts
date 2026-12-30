@@ -1,5 +1,5 @@
 export type ServiceIconName =
-  'code' | 'search' | 'megaphone' | 'share' | 'file-text' | 'headphones';
+  'code' | 'search' | 'megaphone' | 'share' | 'file-text' | 'headphones' | 'grid';
 
 export interface ServiceProcessStep {
   step: string;

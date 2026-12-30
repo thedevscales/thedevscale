@@ -1,10 +1,11 @@
 import Link from 'next/link';
+import { ServiceBadge } from '@/components/icons/ServiceBadge';
 import type { HomeContent } from '@/content/home';
 import { services } from '@/content/services';
 import styles from './Approach.module.scss';
 
 export function Approach({ data }: { data: HomeContent['approach'] }) {
-  const titleBySlug = new Map(services.map((s) => [s.slug, s.title]));
+  const bySlug = new Map(services.map((s) => [s.slug, s]));
 
   return (
     <section className="section" aria-labelledby="approach-heading">
@@ -26,7 +27,10 @@ export function Approach({ data }: { data: HomeContent['approach'] }) {
                   {pillar.serviceSlugs.map((slug) => (
                     <li key={slug}>
                       <Link href={`/services/${slug}`} className={styles.approach__chip}>
-                        {titleBySlug.get(slug) ?? slug}
+                        {bySlug.get(slug) && (
+                          <ServiceBadge name={bySlug.get(slug)!.icon} size="xs" />
+                        )}
+                        {bySlug.get(slug)?.title ?? slug}
                       </Link>
                     </li>
                   ))}

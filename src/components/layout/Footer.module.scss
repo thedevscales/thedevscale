@@ -391,3 +391,8 @@
     outline-offset: 2px;
   }
 }
+
+.footer__service-link {
+  gap: var(--space-3);
+  align-items: center;
+}

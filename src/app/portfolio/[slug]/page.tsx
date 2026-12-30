@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CtaBand } from '@/components/home/CtaBand';
+import { ServiceBadge } from '@/components/icons/ServiceBadge';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { ArrowIcon, CheckIcon } from '@/components/ui/ArrowIcon';
 import { siteConfig } from '@/config/site';
@@ -67,6 +68,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
   const serviceItems = project.services.map((s) => ({
     slug: s,
     title: getServiceBySlug(s)?.title ?? s,
+    icon: getServiceBySlug(s)?.icon,
   }));
 
   const others = getPublishedProjects().filter((p) => p.slug !== project.slug);
@@ -196,7 +198,10 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
                     <ul className={styles['cs__service-links']}>
                       {serviceItems.map((s) => (
                         <li key={s.slug}>
-                          <Link href={`/services/${s.slug}`}>{s.title}</Link>
+                          <Link href={`/services/${s.slug}`}>
+                            {s.icon && <ServiceBadge name={s.icon} size="xs" />}
+                            {s.title}
+                          </Link>
                         </li>
                       ))}
                     </ul>

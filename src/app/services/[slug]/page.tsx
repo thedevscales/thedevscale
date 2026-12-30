@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CtaBand } from '@/components/home/CtaBand';
-import { ServiceIcon } from '@/components/icons/ServiceIcon';
+import { ServiceBadge } from '@/components/icons/ServiceBadge';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { ArrowIcon } from '@/components/ui/ArrowIcon';
 import { siteConfig } from '@/config/site';
@@ -148,9 +148,11 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
 
           <div className={styles['service-detail__hero-grid']}>
             <div>
-              <div className={styles['service-detail__icon']}>
-                <ServiceIcon name={service.icon} size={24} />
-              </div>
+              <ServiceBadge
+                name={service.icon}
+                size="lg"
+                className={styles['service-detail__icon']}
+              />
               <h1 className={styles['service-detail__title']}>{service.title} services</h1>
               <p className={styles['service-detail__summary']}>{service.summary}</p>
               <div className={styles['service-detail__actions']}>
@@ -329,9 +331,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
             {otherServices.map((item) => (
               <li key={item.slug}>
                 <Link href={`/services/${item.slug}`} className={styles['service-detail__other']}>
-                  <span className={styles['service-detail__other-icon']}>
-                    <ServiceIcon name={item.icon} size={18} />
-                  </span>
+                  <ServiceBadge name={item.icon} size="sm" />
                   <span>{item.title}</span>
                   <ArrowIcon size={14} />
                 </Link>

@@ -112,7 +112,7 @@
   left: 0;
   z-index: 50;
   display: none;
-  min-width: 15rem;
+  min-width: 19rem;
   padding: var(--space-2);
   margin-top: var(--space-1);
   background-color: var(--color-bg);
@@ -126,7 +126,9 @@
 }
 
 .header__dropdown-link {
-  display: block;
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
   padding: var(--space-2) var(--space-3);
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
@@ -292,7 +294,9 @@
 }
 
 .mobile-drawer__sublink {
-  display: block;
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
   padding: var(--space-2);
   font-size: var(--text-sm);
   color: var(--color-text-secondary);

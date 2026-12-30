@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { siteConfig, type SocialLink } from '@/config/site';
+import { ServiceBadge } from '@/components/icons/ServiceBadge';
 import { SmartLink } from '@/components/ui/SmartLink';
 import { SocialLinks } from './SocialLinks';
 import styles from './Footer.module.scss';
@@ -114,10 +115,17 @@ export function Footer() {
             <ul className={styles.footer__list}>
               {siteConfig.services.map((service) => (
                 <li key={service.href}>
-                  <Link href={service.href} className={styles.footer__link}>
-                    <span className={styles.footer__chevron} aria-hidden="true">
-                      &rsaquo;
-                    </span>
+                  <Link
+                    href={service.href}
+                    className={`${styles.footer__link} ${styles['footer__service-link']}`}
+                  >
+                    {service.icon ? (
+                      <ServiceBadge name={service.icon} size="xs" />
+                    ) : (
+                      <span className={styles.footer__chevron} aria-hidden="true">
+                        &rsaquo;
+                      </span>
+                    )}
                     <span>{service.label}</span>
                   </Link>
                 </li>

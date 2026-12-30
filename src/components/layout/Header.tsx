@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { ServiceBadge } from '@/components/icons/ServiceBadge';
 import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { siteConfig } from '@/config/site';
@@ -209,7 +210,8 @@ export function Header() {
                             className={styles['header__dropdown-link']}
                             onClick={() => setServicesOpen(false)}
                           >
-                            {child.label}
+                            {child.icon && <ServiceBadge name={child.icon} size="sm" />}
+                            <span>{child.label}</span>
                           </Link>
                         </li>
                       ))}
@@ -368,7 +370,8 @@ export function Header() {
                                   className={styles['mobile-drawer__sublink']}
                                   onClick={closeMobileMenu}
                                 >
-                                  {child.label}
+                                  {child.icon && <ServiceBadge name={child.icon} size="xs" />}
+                                  <span>{child.label}</span>
                                 </Link>
                               </li>
                             ))}
