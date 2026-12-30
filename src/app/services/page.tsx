@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CtaBand } from '@/components/home/CtaBand';
-import { ServiceIcon } from '@/components/icons/ServiceIcon';
+import { ServiceBadge } from '@/components/icons/ServiceBadge';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { ArrowIcon, CheckIcon } from '@/components/ui/ArrowIcon';
 import { siteConfig } from '@/config/site';
@@ -95,9 +95,7 @@ export default function ServicesPage() {
                   <span className={styles['services-page__num']} aria-hidden="true">
                     0{index + 1}
                   </span>
-                  <span className={styles['services-page__icon']}>
-                    <ServiceIcon name={service.icon} size={22} />
-                  </span>
+                  <ServiceBadge name={service.icon} size="md" />
                 </div>
                 <div className={styles['services-page__row-main']}>
                   <h3 className={styles['services-page__card-title']}>
