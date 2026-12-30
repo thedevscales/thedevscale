@@ -10,13 +10,14 @@ import styles from './ServicesIndex.module.scss';
 
 const title = 'Digital Marketing & Web Development Services';
 const description =
-  'Website design and development, SEO, PPC and Google Ads, social media marketing, content marketing and virtual assistant services, scoped in writing and delivered by one remote team.';
+  'Website development, SEO, Google Ads, social media, content marketing and virtual assistant services, scoped in writing and delivered by one remote team.';
 
 export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: '/services' },
   openGraph: {
+    images: [siteConfig.ogImage],
     url: `${siteConfig.url}/services`,
     title: `${title} | ${siteConfig.name}`,
     description,
@@ -91,7 +92,9 @@ export default function ServicesPage() {
             {services.map((service, index) => (
               <li key={service.slug} className={styles['services-page__row']}>
                 <div className={styles['services-page__row-head']}>
-                  <span className={styles['services-page__num']}>0{index + 1}</span>
+                  <span className={styles['services-page__num']} aria-hidden="true">
+                    0{index + 1}
+                  </span>
                   <span className={styles['services-page__icon']}>
                     <ServiceIcon name={service.icon} size={22} />
                   </span>

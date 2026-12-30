@@ -4,12 +4,13 @@ import styles from '@/styles/ProsePage.module.scss';
 
 export const metadata: Metadata = {
   title: 'Terms',
-  description: `Terms of Use for ${siteConfig.name}.`,
+  description: `Terms of use for the ${siteConfig.name} website and services: project scope, payments, intellectual property and liability.`,
   alternates: { canonical: '/terms' },
   openGraph: {
+    images: [siteConfig.ogImage],
     url: `${siteConfig.url}/terms`,
     title: `Terms | ${siteConfig.name}`,
-    description: `Terms of Use for ${siteConfig.name}.`,
+    description: `Terms of use for the ${siteConfig.name} website and services: project scope, payments, intellectual property and liability.`,
   },
 };
 

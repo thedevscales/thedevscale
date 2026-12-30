@@ -12,15 +12,16 @@ import { PortfolioClient } from './PortfolioClient';
 import styles from './Portfolio.module.scss';
 import featured from './Featured.module.scss';
 
-const title = 'Portfolio & Case Studies: Websites, Apps and Campaigns';
+const title = 'Portfolio & Case Studies: Websites and Apps';
 const description =
-  'Explore e-commerce, healthcare, travel and retail websites and mobile apps designed and built by thedevscale, with full case studies covering the challenge, approach and deliverables.';
+  'E-commerce, healthcare, travel and retail websites and apps built by thedevscale, with case studies covering the challenge, our approach and deliverables.';
 
 export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: '/portfolio' },
   openGraph: {
+    images: [siteConfig.ogImage],
     url: `${siteConfig.url}/portfolio`,
     title: `${title} | ${siteConfig.name}`,
     description,

@@ -16,13 +16,14 @@ import { homeContent } from '@/content/home';
 
 const title = `${siteConfig.name}: Digital Marketing & Web Development Agency`;
 const description =
-  'Web development, SEO, Google Ads, social media and content marketing from one remote team. Fixed-scope proposals, accounts in your name, and reports built from your own data.';
+  'Digital marketing and web development agency: websites, SEO, Google Ads, social and content from one team. Fixed-scope proposals and accounts in your name.';
 
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
   alternates: { canonical: '/' },
   openGraph: {
+    images: [siteConfig.ogImage],
     url: siteConfig.url,
     title,
     description,

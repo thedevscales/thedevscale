@@ -30,7 +30,9 @@ export function ServicesOverview({ data }: ServicesOverviewProps) {
                 <span className={styles.services__icon}>
                   <ServiceIcon name={service.icon} size={22} />
                 </span>
-                <span className={styles.services__index}>0{index + 1}</span>
+                <span className={styles.services__index} aria-hidden="true">
+                  0{index + 1}
+                </span>
               </div>
               <h3 className={styles.services__title}>
                 <Link href={`/services/${service.slug}`} className={styles.services__link}>

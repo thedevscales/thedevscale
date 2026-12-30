@@ -34,6 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     siteName: siteConfig.name,
+    images: [siteConfig.ogImage],
     locale: 'en_US',
     title: `${siteConfig.name}: ${siteConfig.tagline}`,
     description: siteConfig.description,
@@ -49,10 +50,9 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true, 'max-image-preview': 'large' },
   },
-  icons: {
-    icon: siteConfig.logos.square,
-    apple: siteConfig.logos.square,
-  },
+  ...(process.env.GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+    : {}),
 };
 
 export const viewport: Viewport = {
@@ -66,6 +66,14 @@ const siteJsonLd = {
       '@type': 'ProfessionalService',
       '@id': `${siteConfig.url}/#organization`,
       name: siteConfig.name,
+      alternateName: siteConfig.alternateNames,
+      slogan: siteConfig.tagline,
+      contactPoint: siteConfig.contactEmails.map((item) => ({
+        '@type': 'ContactPoint',
+        contactType: item.label,
+        email: item.email,
+        availableLanguage: ['English'],
+      })),
       url: siteConfig.url,
       logo: `${siteConfig.url}${siteConfig.logos.square}`,
       image: `${siteConfig.url}${siteConfig.logos.worded}`,
@@ -88,6 +96,7 @@ const siteJsonLd = {
       '@type': 'WebSite',
       '@id': `${siteConfig.url}/#website`,
       name: siteConfig.name,
+      alternateName: siteConfig.alternateNames,
       url: siteConfig.url,
       publisher: { '@id': `${siteConfig.url}/#organization` },
       inLanguage: 'en',

@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   description: `Learn about ${siteConfig.name} — how we work, what we do, what we don't do, and how to reach our team.`,
   alternates: { canonical: '/about' },
   openGraph: {
+    images: [siteConfig.ogImage],
     url: `${siteConfig.url}/about`,
     title: `About ${siteConfig.name}: A Remote Digital Marketing & Web Team`,
     description: `Learn about ${siteConfig.name} — how we work, what we do, what we don't do, and how to reach our team.`,
