@@ -19,6 +19,22 @@ export function generateStaticParams() {
   return services.map((service) => ({ slug: service.slug }));
 }
 
+// Search-focused page titles (kept under ~60 characters with the brand suffix)
+const seoTitles: Record<string, string> = {
+  'website-design-development': 'Website Design & Development Services',
+  seo: 'SEO Services: Technical, On-Page & Content SEO',
+  'ppc-google-ads': 'PPC & Google Ads Management Services',
+  'social-media-marketing': 'Social Media Marketing Services',
+  'content-marketing': 'Content Marketing & SEO Writing Services',
+  'virtual-assistant-services': 'Virtual Assistant Services for Businesses',
+};
+
+function clampDescription(text: string, max = 158): string {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max);
+  return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[,.;:]$/, '')}.`;
+}
+
 export async function generateMetadata({ params }: ServiceDetailPageProps): Promise<Metadata> {
   const { slug } = await params;
   const service = getServiceBySlug(slug);
@@ -28,19 +44,23 @@ export async function generateMetadata({ params }: ServiceDetailPageProps): Prom
   }
 
   const url = `${siteConfig.url}/services/${service.slug}`;
-  const title = `${service.title} Services`;
+  const title = seoTitles[service.slug] ?? `${service.title} Services`;
+  const description = clampDescription(
+    `${service.summary} Fixed scope, accounts in your name, worldwide clients.`,
+  );
 
   return {
     title,
-    description: `${service.summary} ${service.whoItsFor}`.slice(0, 300),
+    description,
     alternates: { canonical: url },
     openGraph: {
+      images: [siteConfig.ogImage],
       type: 'website',
       url,
       title: `${title} | ${siteConfig.name}`,
-      description: service.summary,
+      description,
     },
-    twitter: { title: `${title} | ${siteConfig.name}`, description: service.summary },
+    twitter: { title: `${title} | ${siteConfig.name}`, description },
   };
 }
 

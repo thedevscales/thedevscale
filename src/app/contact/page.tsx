@@ -9,6 +9,7 @@ export const metadata: Metadata = {
     'Get in touch with thedevscale for website design & development, SEO, PPC / Google Ads, social media marketing, content marketing, or virtual assistant services.',
   alternates: { canonical: '/contact' },
   openGraph: {
+    images: [siteConfig.ogImage],
     url: `${siteConfig.url}/contact`,
     title: `Contact | ${siteConfig.name}`,
     description:

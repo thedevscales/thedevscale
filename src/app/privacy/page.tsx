@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   description: `Privacy Policy for ${siteConfig.name} covering GDPR, UK GDPR, CCPA, and PIPEDA basics.`,
   alternates: { canonical: '/privacy' },
   openGraph: {
+    images: [siteConfig.ogImage],
     url: `${siteConfig.url}/privacy`,
     title: `Privacy Policy | ${siteConfig.name}`,
     description: `Privacy Policy for ${siteConfig.name} covering GDPR, UK GDPR, CCPA, and PIPEDA basics.`,

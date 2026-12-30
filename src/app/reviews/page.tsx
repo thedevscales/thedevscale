@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   description: `Verified Google reviews for ${siteConfig.name}.`,
   alternates: { canonical: '/reviews' },
   openGraph: {
+    images: [siteConfig.ogImage],
     url: `${siteConfig.url}/reviews`,
     title: `Reviews | ${siteConfig.name}`,
     description: `Verified Google reviews for ${siteConfig.name}.`,
